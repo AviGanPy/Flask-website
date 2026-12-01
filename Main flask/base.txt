@@ -1,0 +1,12 @@
+For INDEX
+name = Bag
+---How it works---
+user enters numbers of periods for the week (ONE TIME SETUP)
+collect input, send to app.py
+---for app.py----
+Take input from form
+Save one time setup info using session
+retrive previous day and current day
+--PER PERIOD--
+if prev day not in current day then addd that to discarded
+if prev day in current day then add to keep

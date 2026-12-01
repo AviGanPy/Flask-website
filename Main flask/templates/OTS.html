@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Setup Planner</title>
+</head>
+<body>
+
+<h1>Set Up Your 9 Days</h1>
+
+<form action="/save" method="POST">
+
+    {% for i in range(1, 10) %}
+
+        <h2>Day {{ i }}</h2>
+
+        <input
+            type="text"
+            name="day{{ i }}"
+            placeholder="Enter day name"
+            required
+        >
+
+        {% for j in range(1, 10) %}
+
+            <input
+                type="text"
+                name="day{{ i }}_a{{ j }}"
+                placeholder="Activity {{ j }}"
+            >
+
+        {% endfor %}
+
+    {% endfor %}
+
+    <button type="submit">Save All Days</button>
+
+</form>
+
+</body>
+</html>
