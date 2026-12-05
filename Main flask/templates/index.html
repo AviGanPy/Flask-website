@@ -1,49 +1,126 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Flask Calculator</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
-    <form method="POST" action="/">
-        <input type="text" value="{{ display }}" readonly>
+    <form id="calculator">
 
-        <input type="hidden" name="current_num" value="{{ current_num }}">
-        <input type="hidden" name="prev_num" value="{{ prev_num }}">
-        <input type="hidden" name="operator" value="{{ operator }}">
+        <h1><a href="about.html">Calculator</a></h1>
 
-        <h1>Calculator</h1>
+        <input
+            class="Answer"
+            type="text"
+            value="0"
+            readonly
+        >
+
         <div class="parrent">
+
             <div class="numbers_p1">
-                <button type="submit" name="btn" value="+">+</button>
-                <button type="submit" name="btn" value="1">1</button>
-                <button type="submit" name="btn" value="2">2</button>
-                <button type="submit" name="btn" value="3">3</button>
+                <button id="plus" type="button" data-btn="+">+</button>
+                <button type="button" data-btn="1">1</button>
+                <button type="button" data-btn="2">2</button>
+                <button type="button" data-btn="3">3</button>
             </div>
+
             <div class="numbers_p2">
-                <button type="submit" name="btn" value="-">-</button>
-                <button type="submit" name="btn" value="4">4</button>
-                <button type="submit" name="btn" value="5">5</button>
-                <button type="submit" name="btn" value="6">6</button>
-                <button type="submit" name="btn" value="0">0</button>
+                <button id="minus" type="button" data-btn="-">-</button>
+                <button type="button" data-btn="4">4</button>
+                <button type="button" data-btn="5">5</button>
+                <button type="button" data-btn="6">6</button>
+                <button type="button" data-btn="0">0</button>
             </div>
+
             <div class="numbers_p3">
-                <button type="submit" name="btn" value="*">*</button>
-                <button type="submit" name="btn" value="7">7</button>
-                <button type="submit" name="btn" value="8">8</button>
-                <button type="submit" name="btn" value="9">9</button>
+                <button id="multiply" type="button" data-btn="*">*</button>
+                <button type="button" data-btn="7">7</button>
+                <button type="button" data-btn="8">8</button>
+                <button type="button" data-btn="9">9</button>
             </div>
-            <div class ="side">
-                <button type="submit" name="btn" value="/">/</button>
-                <button type="submit" name="btn" value="C">C</button>
-                <button type="submit" name="btn" value="=">=</button>
+
+            <div class="side">
+                <button id="divide" type="button" data-btn="/">/</button>
+                <button id="C" type="button" data-btn="C">C</button>
+                <button id="equals" type="button" data-btn="=">=</button>
             </div>
+
         </div>
+
     </form>
+
+    <script>
+
+        let current_num = "";
+        let prev_num = "";
+        let operator = "";
+        let display = "0";
+
+        const answer = document.querySelector(".Answer");
+
+        const buttons = document.querySelectorAll("[data-btn]");
+
+        buttons.forEach(button => {
+
+            button.addEventListener("click", async () => {
+
+                const btn = button.dataset.btn;
+
+                try {
+
+                    const response = await fetch("/calculate", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            btn: btn,
+                            current_num: current_num,
+                            prev_num: prev_num,
+                            operator: operator,
+                            display: display
+                        })
+
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("Server error");
+                    }
+
+                    const data = await response.json();
+
+                    current_num = data.current_num;
+                    prev_num = data.prev_num;
+                    operator = data.operator;
+                    display = data.display;
+
+                    answer.value = display;
+
+                } catch (error) {
+
+                    console.error(error);
+                    answer.value = "Error";
+
+                }
+
+            });
+
+        });
+
+    </script>
 
 </body>
 </html>
